@@ -1,0 +1,27 @@
+name: "Rig Control"
+version: "1.0.0"
+slug: "rig-control"
+description: "Bot Discord pour contrôler le rig IA (wake/sleep) et gérer le serveur Discord"
+arch:
+  - aarch64
+  - amd64
+startup: application
+boot: auto
+homeassistant_api: true
+hassio_api: false
+options:
+  discord_token: ""
+  ha_url: "http://homeassistant:8123"
+  ha_token: ""
+  pc_mac: ""
+  admin_user_id: ""
+  idle_timeout_minutes: 30
+  notify_before_sleep_minutes: 5
+schema:
+  discord_token: password
+  ha_url: url
+  ha_token: password
+  pc_mac: str
+  admin_user_id: str
+  idle_timeout_minutes: int(5,1440)
+  notify_before_sleep_minutes: int(1,60)
