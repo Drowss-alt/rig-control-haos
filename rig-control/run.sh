@@ -4,13 +4,11 @@ set -e
 # Read options from Supervisor
 OPTIONS_FILE="/data/options.json"
 
-# Fallback: read from /app_configs if /data is empty or missing token
-if [ ! -f "$OPTIONS_FILE" ] || [ "$(jq -r '.discord_token // empty' "$OPTIONS_FILE" 2>/dev/null)" = "" ]; then
-    ALT_CONFIG="/app_configs/73464637_rig-control-v2/options.json"
-    if [ -f "$ALT_CONFIG" ]; then
-        OPTIONS_FILE="$ALT_CONFIG"
-        echo "INFO: Using config from $ALT_CONFIG"
-    fi
+# Copy config from /app_configs if available (Supervisor UI storage)
+ALT_CONFIG="/app_configs/73464637_rig-control-v2/options.json"
+if [ -f "$ALT_CONFIG" ]; then
+    echo "INFO: Copying config from $ALT_CONFIG to $OPTIONS_FILE"
+    cp "$ALT_CONFIG" "$OPTIONS_FILE"
 fi
 
 if [ ! -f "$OPTIONS_FILE" ]; then
