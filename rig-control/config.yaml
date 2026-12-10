@@ -9,6 +9,14 @@ startup: application
 boot: auto
 homeassistant_api: true
 hassio_api: false
+environment:
+  DISCORD_TOKEN: "${discord_token}"
+  HA_URL: "${ha_url}"
+  HA_TOKEN: "${ha_token}"
+  PC_MAC: "${pc_mac}"
+  ADMIN_USER_ID: "${admin_user_id}"
+  IDLE_TIMEOUT_MINUTES: "${idle_timeout_minutes}"
+  NOTIFY_BEFORE_SLEEP_MINUTES: "${notify_before_sleep_minutes}"
 options:
   discord_token: ""
   ha_url: "http://homeassistant:8123"
