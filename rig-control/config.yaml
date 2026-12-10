@@ -1,6 +1,6 @@
-name: "Rig Control"
+name: "Rig Control V2"
 version: "1.0.0"
-slug: "rig-control"
+slug: "rig-control-v2"
 description: "Bot Discord pour contrôler le rig IA (wake/sleep) et gérer le serveur Discord"
 arch:
   - aarch64
