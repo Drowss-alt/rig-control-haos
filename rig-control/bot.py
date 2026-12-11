@@ -77,8 +77,9 @@ class HomeAssistantClient:
         """Shutdown PC via mini-service HTTP"""
         # Call the Python shutdown service running on the PC
         url = "http://10.0.0.33:5000/shutdown"
+        headers = {"Authorization": "***"}
         async with aiohttp.ClientSession() as session:
-            async with session.post(url) as resp:
+            async with session.post(url, headers=headers) as resp:
                 if resp.status == 200:
                     return await resp.json()
                 else:
