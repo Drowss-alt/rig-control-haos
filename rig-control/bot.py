@@ -22,7 +22,7 @@ HA_URL = os.getenv("HA_URL", "http://homeassistant:8123")
 HA_TOKEN = os.getenv("HA_TOKEN")
 PC_MAC = os.getenv("PC_MAC")
 ADMIN_USER_ID = os.getenv("ADMIN_USER_ID")
-IDLE_TIMEOUT_MINUTES = int(os.getenv("IDLE_TIMEOUT_MINUTES", "30"))
+IDLE_TIMEOUT_MINUTES = int(os.getenv("IDLE_TIMEOUT_MINUTES", "0"))  # 0 = disabled
 NOTIFY_BEFORE_SLEEP_MINUTES = int(os.getenv("NOTIFY_BEFORE_SLEEP_MINUTES", "5"))
 
 # Logging
@@ -120,6 +120,9 @@ class PCStateManager:
     
     async def check_idle_timeout(self):
         """Check if PC should enter sleep mode"""
+        # Auto-sleep disabled - only manual /sleep command
+        return
+        
         if not self.last_activity:
             return
         
