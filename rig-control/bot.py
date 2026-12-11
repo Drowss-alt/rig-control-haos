@@ -197,7 +197,6 @@ PCStateManager.check_idle = check_idle_task
 
 
 @tree.command(name="wake", description="Réveille le PC rig IA")
-@app_commands.describe(confirm="Confirmer l'extinction (oui/non)")
 async def wake_pc(interaction: discord.Interaction):
     """Wake PC command"""
     await interaction.response.defer()
