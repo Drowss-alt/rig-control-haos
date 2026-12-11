@@ -175,10 +175,17 @@ async def on_ready():
     ha_client = HomeAssistantClient(HA_URL, HA_TOKEN)
     pc_state = PCStateManager(ha_client)
     
-    # Sync slash commands
+    # Sync slash commands to specific guild (Jeremy's server)
     try:
-        synced = await tree.sync()
-        logger.info(f"Synced {len(synced)} command(s)")
+        guild_id = 1571994989808849019  # Jeremy's server ID
+        guild = discord.Object(id=guild_id)
+        
+        # Copy global commands to this guild
+        tree.copy_global_to(guild=guild)
+        
+        # Sync to this guild (instant, not global)
+        synced = await tree.sync(guild=guild)
+        logger.info(f"Synced {len(synced)} command(s) to guild {guild_id}")
     except Exception as e:
         logger.error(f"Failed to sync commands: {e}")
     
