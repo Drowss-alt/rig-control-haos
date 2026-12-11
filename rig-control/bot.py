@@ -74,9 +74,15 @@ class HomeAssistantClient:
         })
     
     async def shutdown_pc(self):
-        """Shutdown PC via SSH shell command"""
-        # Assumes shell_command.shutdown_pc is configured in HA
-        return await self.call_service("shell_command", "shutdown_pc")
+        """Shutdown PC via mini-service HTTP"""
+        # Call the Python shutdown service running on the PC
+        url = "http://10.0.0.33:5000/shutdown"
+        async with aiohttp.ClientSession() as session:
+            async with session.post(url) as resp:
+                if resp.status == 200:
+                    return await resp.json()
+                else:
+                    raise Exception(f"Shutdown service returned {resp.status}")
     
     async def get_pc_status(self) -> str:
         """Check if PC is online (ping or sensor)"""
